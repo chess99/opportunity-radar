@@ -1,0 +1,16 @@
+{
+  "name": "opportunity-radar",
+  "owner": { "name": "chess99", "url": "https://github.com/chess99" },
+  "metadata": {
+    "description": "Agent-led product opportunity research for independent developers",
+    "version": "0.1.0",
+    "repository": "https://github.com/chess99/opportunity-radar"
+  },
+  "plugins": [
+    {
+      "name": "opportunity-radar",
+      "description": "Find, validate, and rank evidence-backed software product opportunities",
+      "source": "./"
+    }
+  ]
+}

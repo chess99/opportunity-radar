@@ -1,0 +1,23 @@
+{
+  "name": "opportunity-radar",
+  "version": "0.1.0",
+  "description": "Agent-led, evidence-backed software product opportunity research for independent developers",
+  "author": {
+    "name": "chess99",
+    "url": "https://github.com/chess99"
+  },
+  "homepage": "https://github.com/chess99/opportunity-radar",
+  "repository": "https://github.com/chess99/opportunity-radar",
+  "license": "MIT",
+  "keywords": ["product-research", "indie-hacker", "market-research", "agent-skill"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Opportunity Radar",
+    "shortDescription": "Find evidence-backed product opportunities.",
+    "longDescription": "Researches, validates, and ranks software product opportunities without a manual web dashboard.",
+    "developerName": "chess99",
+    "category": "Productivity",
+    "capabilities": ["Research", "Write"],
+    "defaultPrompt": "Find and rank software product opportunities for an independent developer."
+  }
+}
