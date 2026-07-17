@@ -53,7 +53,7 @@ python -m opportunity_radar score --run research/example
 python -m opportunity_radar validate --run research/example
 ```
 
-研究目录包含 `brief.json`、`evidence.jsonl`、`candidates.json` 和 `report.md`。辅助工具不联网、不调用模型，只负责工件初始化、评分和证据引用校验。
+研究目录包含 `brief.json`、`evidence.jsonl`、`candidates.json` 和 `report.md`。辅助工具不联网、不调用模型，只负责工件初始化、评分，以及候选/证据引用、最终裁决和未完成报告占位符的校验。
 
 ## 开发验证
 

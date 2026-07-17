@@ -136,6 +136,17 @@ class ValidateRunTests(unittest.TestCase):
 
             self.assertEqual(validate_run(root), [])
 
+    def test_rejects_unresolved_report_placeholder(self) -> None:
+        document = {"schema_version": 1, "decision": "no-go", "candidates": []}
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            self.write_run(root, [], document, "# Report\n\n结论：NO-GO\n\n得分：待评分脚本写回\n")
+
+            codes = {issue.code for issue in validate_run(root)}
+
+        self.assertIn("unresolved-report-placeholder", codes)
+
     def test_high_confidence_is_invalid_when_counter_evidence_conflicts(self) -> None:
         rows = [
             evidence("E001", "search-trend"),

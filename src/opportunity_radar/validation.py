@@ -35,6 +35,10 @@ CANDIDATE_FIELDS = {
     "status",
 }
 CITATION_PATTERN = re.compile(r"\[(E\d{3,})\]")
+REPORT_PLACEHOLDER_PATTERN = re.compile(
+    r"待评分脚本写回|待补充|\b(?:TBD|TODO)\b|RECOMMENDATION\s*/\s*NO-GO",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -107,6 +111,14 @@ def validate_run(run_path: Path) -> list[ValidationIssue]:
     except FileNotFoundError:
         _issue(issues, "missing-file", "report.md is missing")
         report = ""
+
+    placeholder = REPORT_PLACEHOLDER_PATTERN.search(report)
+    if placeholder:
+        _issue(
+            issues,
+            "unresolved-report-placeholder",
+            f"report contains unresolved placeholder: {placeholder.group(0)}",
+        )
 
     evidence_by_id: dict[str, dict[str, Any]] = {}
     for row in rows:
